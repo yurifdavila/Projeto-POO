@@ -6,6 +6,7 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="Trabalho" />
         <module name="projeto23-ProdutoService-Produto-Lance-Bidirecional-incompleto" />
       </profile>
     </annotationProcessing>
