@@ -1,5 +1,5 @@
 package com.yurif.projeto.dao.Impl;
-
+/*
 import com.yurif.projeto.dao.ConsumoDao;
 import com.yurif.projeto.model.Produto;
 
@@ -15,3 +15,4 @@ public class ConsumoDaoImpl implements ConsumoDao {
         return total;
     }
 }
+*/

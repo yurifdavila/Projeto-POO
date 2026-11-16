@@ -5,6 +5,7 @@ import com.yurif.projeto.annotation.Id;
 public class Cliente {
     @Id
     private Integer id;
+
     private String nome;
     private String endereco;
     private String telefone;

@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 public class Consumo {
     @Id
     private Integer id;
+
     private Hospedagem hospedagem;
     private Produto produto;
     private LocalDateTime dataHora;

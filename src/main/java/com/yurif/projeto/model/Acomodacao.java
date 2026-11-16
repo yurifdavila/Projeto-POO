@@ -2,14 +2,17 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
-import java.math.BigDecimal;
-
 public class Acomodacao {
     @Id
     private Integer id;
-    private String numero;
-    private BigDecimal precoDiaria;
 
+    private String numero;
+    private Double precoDiaria;
+
+    public Acomodacao(String numero, Double precoDiaria) {
+        this.numero = numero;
+        this.precoDiaria = precoDiaria;
+    }
 
     public Integer getId() {
         return id;
@@ -27,11 +30,11 @@ public class Acomodacao {
         this.numero = numero;
     }
 
-    public BigDecimal getPrecoDiaria() {
+    public Double getPrecoDiaria() {
         return precoDiaria;
     }
 
-    public void setPrecoDiaria(BigDecimal precoDiaria) {
+    public void setPrecoDiaria(Double precoDiaria) {
         this.precoDiaria = precoDiaria;
     }
 }
