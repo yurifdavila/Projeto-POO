@@ -1,5 +1,6 @@
 package com.yurif.projeto.model;
 
+import java.util.List; //Yuri change
 import com.yurif.projeto.annotation.Id;
 
 import java.time.LocalDateTime;
