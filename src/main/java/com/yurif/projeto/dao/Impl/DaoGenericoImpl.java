@@ -3,8 +3,6 @@ package com.yurif.projeto.dao.Impl;
 import com.yurif.projeto.annotation.Id;
 import com.yurif.projeto.dao.DaoGenerico;
 
-
-
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -62,6 +60,7 @@ public class DaoGenericoImpl<V> implements DaoGenerico<V> {
             }
         }
         throw new RuntimeException("Não achou método anotado com @Id");
+
     }
 
     @Override

@@ -1,4 +1,6 @@
 package com.yurif.projeto.dao;
 
-public interface HospedagemDao {
+import com.yurif.projeto.model.Hospedagem;
+
+public interface HospedagemDao extends DaoGenerico<Hospedagem> {
 }

@@ -2,6 +2,9 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Cliente {
     @Id
     private Integer id;
@@ -9,12 +12,22 @@ public class Cliente {
     private String endereco;
     private String telefone;
     private String email;
+    private List<Hospedagem> hospedagens;
 
     public Cliente(String nome, String endereco, String telefone, String email) {
         this.nome = nome;
         this.endereco = endereco;
         this.telefone = telefone;
         this.email = email;
+        this.hospedagens = new ArrayList<>();
+    }
+
+    public List<Hospedagem> getHospedagens() {
+        return hospedagens;
+    }
+
+    public void setHospedagens(List<Hospedagem> hospedagens) {
+        this.hospedagens = hospedagens;
     }
 
     public Integer getId() {
