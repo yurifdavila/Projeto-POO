@@ -9,17 +9,18 @@ public class Hospedagem {
     private Integer id;
     private Cliente cliente;
     private Acomodacao acomodacao;
+    private Fatura fatura;
     private LocalDateTime entradaPrevista;
     private LocalDateTime entradaReal;
     private LocalDateTime saidaPrevista;
     private LocalDateTime saidaReal;
 
-
-    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, LocalDateTime saidaPrevista) {
+    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista,Fatura fatura, LocalDateTime saidaPrevista) {
         this.cliente = cliente;
         this.acomodacao = acomodacao;
         this.entradaPrevista = entradaPrevista;
         this.saidaPrevista = saidaPrevista;
+        this.fatura = fatura;
     }
 
     public Integer getId() {

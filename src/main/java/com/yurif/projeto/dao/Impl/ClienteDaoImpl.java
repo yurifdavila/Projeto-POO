@@ -6,22 +6,6 @@ import com.yurif.projeto.model.Cliente;
 
 import java.util.List;
 
-public class ClienteDaoImpl implements ClienteDao {
+public class ClienteDaoImpl extends DaoGenericoImpl<Cliente> implements ClienteDao {
 
-    @Override
-    public List<Cliente> recuperarTodosClientes() {
-        return null;
-    }
-
-    @Override
-    public Acomodacao recuperarAcomodacao(Cliente cliente) {
-        return null;
-    }
-
-    @Override
-    public double calculoDeConta(double valorHospedagem, double consumoTotal) {
-        double conta;
-        conta = valorHospedagem + consumoTotal;
-        return conta;
-    }
 }

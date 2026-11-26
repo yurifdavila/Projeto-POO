@@ -1,4 +1,6 @@
 package com.yurif.projeto.dao;
 
-public interface ProdutoDao {
+import com.yurif.projeto.model.Produto;
+
+public interface ProdutoDao extends DaoGenerico<Produto> {
 }

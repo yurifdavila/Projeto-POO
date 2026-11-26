@@ -1,4 +1,7 @@
 package com.yurif.projeto.dao.Impl;
 
-public class AcomodacaoDaoImpl {
+import com.yurif.projeto.dao.AcomodacaoDao;
+import com.yurif.projeto.model.Acomodacao;
+
+public class AcomodacaoDaoImpl extends DaoGenericoImpl<Acomodacao> implements AcomodacaoDao {
 }

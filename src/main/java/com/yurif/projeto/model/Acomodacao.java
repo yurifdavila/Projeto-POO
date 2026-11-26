@@ -9,6 +9,22 @@ public class Acomodacao {
     private Integer id;
     private String numero;
     private BigDecimal precoDiaria;
+    private Hospedagem hospedagem;
+
+    public Acomodacao(Integer id, String numero, BigDecimal precoDiaria, Hospedagem hospedagem) {
+        this.id = id;
+        this.numero = numero;
+        this.precoDiaria = precoDiaria;
+        this.hospedagem = hospedagem;
+    }
+
+    public Hospedagem getHospedagem() {
+        return hospedagem;
+    }
+
+    public void setHospedagem(Hospedagem hospedagem) {
+        this.hospedagem = hospedagem;
+    }
 
 
     public Integer getId() {

@@ -1,4 +1,6 @@
 package com.yurif.projeto.dao;
 
-public interface AcomodacaoDao {
+import com.yurif.projeto.model.Acomodacao;
+
+public interface AcomodacaoDao extends DaoGenerico<Acomodacao> {
 }
