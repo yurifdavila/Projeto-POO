@@ -1,9 +1,8 @@
 package com.yurif.projeto.model;
 
-import java.math.BigDecimal;
-import java.util.List; //Yuri change
 import com.yurif.projeto.annotation.Id;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class Consumo {
@@ -13,6 +12,7 @@ public class Consumo {
 
     private int quantidade = 1;
     private BigDecimal preco;
+    private int quantidade = 1;
     private Hospedagem hospedagem;
     private Produto produto;
     private LocalDateTime dataHora;
@@ -39,12 +39,13 @@ public class Consumo {
     public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
-    public int getId() {
-        return id;
+
+    public int getQuantidade() {
+        return quantidade;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
     }
 
     public Hospedagem getHospedagem() {

@@ -20,11 +20,18 @@ public class Hospedagem {
     private LocalDateTime saidaReal;
     private List<Consumo> consumos = new ArrayList<>();
 
-    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista,Fatura fatura, LocalDateTime saidaPrevista) {
+    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, LocalDateTime saidaPrevista) {
         this.cliente = cliente;
         this.acomodacao = acomodacao;
         this.entradaPrevista = entradaPrevista;
         this.saidaPrevista = saidaPrevista;
+        if (acomodacao != null) {
+            this.precoDiaria = acomodacao.getPrecoDiaria();
+        }
+    }
+
+    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, Fatura fatura, LocalDateTime saidaPrevista) {
+        this(cliente, acomodacao, entradaPrevista, saidaPrevista);
         this.fatura = fatura;
         this.precoDiaria = acomodacao.getPrecoDiaria();
     }
@@ -61,6 +68,22 @@ public class Hospedagem {
 
     public void setAcomodacao(Acomodacao acomodacao) {
         this.acomodacao = acomodacao;
+    }
+
+    public Fatura getFatura() {
+        return fatura;
+    }
+
+    public void setFatura(Fatura fatura) {
+        this.fatura = fatura;
+    }
+
+    public BigDecimal getPrecoDiaria() {
+        return precoDiaria;
+    }
+
+    public void setPrecoDiaria(BigDecimal precoDiaria) {
+        this.precoDiaria = precoDiaria;
     }
 
     public LocalDateTime getEntradaPrevista() {
