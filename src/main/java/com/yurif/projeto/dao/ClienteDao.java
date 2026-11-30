@@ -8,5 +8,4 @@ import java.util.Optional;
 
 public interface ClienteDao extends DaoGenerico<Cliente> {
     Optional<Cliente> recuperarPorCpf(String cpf);
-
 }

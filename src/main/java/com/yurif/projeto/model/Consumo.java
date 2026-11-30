@@ -11,15 +11,25 @@ public class Consumo {
     private int id;
 
 
+    private int quantidade = 1;
     private BigDecimal preco;
     private Hospedagem hospedagem;
     private Produto produto;
     private LocalDateTime dataHora;
 
-    public Consumo(Hospedagem hospedagem, Produto produto, LocalDateTime dataHora) {
+    public Consumo(Hospedagem hospedagem, Produto produto, int quantidade) {
         this.hospedagem = hospedagem;
         this.produto = produto;
-        this.dataHora = dataHora;
+        this.quantidade = quantidade;
+        this.preco = produto.getPreco();
+        this.dataHora = LocalDateTime.now();
+    }
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
     }
 
     public BigDecimal getPreco() {

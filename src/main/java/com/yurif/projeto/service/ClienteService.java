@@ -7,9 +7,13 @@ import com.yurif.projeto.model.Cliente;
 import com.yurif.projeto.util.FabricaDeDaos;
 
 import java.util.List;
+import java.util.Optional;
 
 public class ClienteService {
     ClienteDao clienteDao = FabricaDeDaos.getDao(ClienteDao.class);
+    public Optional<Cliente> recuperar(String cpf){
+        return clienteDao.recuperarPorCpf(cpf);
+    }
     public Cliente cadastrar(Cliente cliente) {
         if (clienteDao.recuperarPorCpf(cliente.getCpf()).isPresent()) {
             throw new RuntimeException("Já existe um cliente cadastrado com o CPF: " + cliente.getCpf());
