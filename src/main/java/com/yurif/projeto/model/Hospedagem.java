@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 public class Hospedagem {
     @Id
-    private Integer id;
+    private int id;
     private Cliente cliente;
     private Acomodacao acomodacao;
     private Fatura fatura;
@@ -23,11 +23,11 @@ public class Hospedagem {
         this.fatura = fatura;
     }
 
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 

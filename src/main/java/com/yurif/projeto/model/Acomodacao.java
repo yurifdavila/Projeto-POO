@@ -6,13 +6,12 @@ import java.math.BigDecimal;
 
 public class Acomodacao {
     @Id
-    private Integer id;
+    private int id;
     private String numero;
     private BigDecimal precoDiaria;
     private Hospedagem hospedagem;
 
-    public Acomodacao(Integer id, String numero, BigDecimal precoDiaria, Hospedagem hospedagem) {
-        this.id = id;
+    public Acomodacao(String numero, BigDecimal precoDiaria, Hospedagem hospedagem) {
         this.numero = numero;
         this.precoDiaria = precoDiaria;
         this.hospedagem = hospedagem;
@@ -27,11 +26,11 @@ public class Acomodacao {
     }
 
 
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 

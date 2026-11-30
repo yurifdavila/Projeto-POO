@@ -7,14 +7,16 @@ import java.util.List;
 
 public class Cliente {
     @Id
-    private Integer id;
+    private int id;
+    private String cpf;
     private String nome;
     private String endereco;
     private String telefone;
     private String email;
     private List<Hospedagem> hospedagens;
 
-    public Cliente(String nome, String endereco, String telefone, String email) {
+    public Cliente(String cpf,String nome, String endereco, String telefone, String email) {
+        this.cpf = cpf;
         this.nome = nome;
         this.endereco = endereco;
         this.telefone = telefone;
@@ -30,11 +32,20 @@ public class Cliente {
         this.hospedagens = hospedagens;
     }
 
-    public Integer getId() {
+    public String getCpf() {
+        return cpf;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
+
+
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 
