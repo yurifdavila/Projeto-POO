@@ -1,25 +1,46 @@
 package com.yurif.projeto.model;
 
-import java.math.BigDecimal;
-import java.util.List; //Yuri change
 import com.yurif.projeto.annotation.Id;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class Consumo {
     @Id
     private int id;
-
-
     private BigDecimal preco;
+    private int quantidade = 1;
     private Hospedagem hospedagem;
     private Produto produto;
     private LocalDateTime dataHora;
 
     public Consumo(Hospedagem hospedagem, Produto produto, LocalDateTime dataHora) {
+        this(hospedagem, produto, 1, dataHora);
+    }
+
+    public Consumo(Hospedagem hospedagem, Produto produto, int quantidade, LocalDateTime dataHora) {
         this.hospedagem = hospedagem;
         this.produto = produto;
-        this.dataHora = dataHora;
+        this.quantidade = quantidade > 0 ? quantidade : 1;
+        this.dataHora = dataHora != null ? dataHora : LocalDateTime.now();
+        if (produto != null) {
+            this.preco = produto.getPreco();
+        }
+    }
+
+    public BigDecimal getValorTotal() {
+        if (preco == null) {
+            return BigDecimal.ZERO;
+        }
+        return preco.multiply(BigDecimal.valueOf(quantidade));
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public BigDecimal getPreco() {
@@ -29,12 +50,13 @@ public class Consumo {
     public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
-    public int getId() {
-        return id;
+
+    public int getQuantidade() {
+        return quantidade;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
     }
 
     public Hospedagem getHospedagem() {
