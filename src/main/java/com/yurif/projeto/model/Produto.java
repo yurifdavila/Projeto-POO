@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 public class Produto {
     @Id
-    private Integer id;
+    private int id;
     private String nome;
     private BigDecimal preco;
 
@@ -15,11 +15,11 @@ public class Produto {
         this.preco = preco;
     }
 
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 

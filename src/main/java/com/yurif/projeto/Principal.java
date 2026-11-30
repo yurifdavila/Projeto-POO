@@ -11,18 +11,21 @@ public class Principal {
                 "vamos testar os modelos um por um");
 
         Cliente cliente1 = new Cliente(
+                        "11111111102",
                         "Tester1",
                         "UFF",
                         "2198008-0808",
                         "tester1@gmail.com"
                 ),
                 cliente2 = new Cliente(
+                        "11111111101",
                         "Tester2",
                         "UFF IC lab 306, Niterói",
                         "2198008-0804",
                         "tester2@id.uff.br"
                 ),
                 cliente3 = new Cliente(
+                        "11111111100",
                         "Tester3",
                         "UFF IC 306, Niterói",
                         "2198008-0802",
