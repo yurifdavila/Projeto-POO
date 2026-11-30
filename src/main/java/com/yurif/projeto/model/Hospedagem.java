@@ -4,6 +4,8 @@ import com.yurif.projeto.annotation.Id;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Hospedagem {
     @Id
@@ -16,6 +18,7 @@ public class Hospedagem {
     private LocalDateTime entradaReal;
     private LocalDateTime saidaPrevista;
     private LocalDateTime saidaReal;
+    private List<Consumo> consumos = new ArrayList<>();
 
     public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, LocalDateTime saidaPrevista) {
         this.cliente = cliente;
@@ -30,8 +33,19 @@ public class Hospedagem {
     public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, Fatura fatura, LocalDateTime saidaPrevista) {
         this(cliente, acomodacao, entradaPrevista, saidaPrevista);
         this.fatura = fatura;
+        this.precoDiaria = acomodacao.getPrecoDiaria();
     }
 
+    public List<Consumo> getConsumos() {
+        return consumos;
+    }
+
+    public Fatura getFatura() {
+        return fatura;
+    }
+    public void setFatura(Fatura fatura) {
+        this.fatura = fatura;
+    }
     public int getId() {
         return id;
     }

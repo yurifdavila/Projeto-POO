@@ -12,6 +12,7 @@ public class Fatura {
     private BigDecimal valorPago = BigDecimal.ZERO;
     private LocalDateTime horapgt;
     private Hospedagem hospedagem;
+
     public Fatura(BigDecimal valorPago, LocalDateTime horapgt, Hospedagem hospedagem) {
         this.valorPago = valorPago;
         this.horapgt = horapgt;

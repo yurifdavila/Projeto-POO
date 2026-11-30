@@ -3,26 +3,28 @@ package com.yurif.projeto.model;
 import com.yurif.projeto.annotation.Id;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Acomodacao {
     @Id
     private int id;
     private String numero;
     private BigDecimal precoDiaria;
-    private Hospedagem hospedagem;
+    private List<Hospedagem> hospedagens = new ArrayList<>();
 
-    public Acomodacao(String numero, BigDecimal precoDiaria, Hospedagem hospedagem) {
+    public Acomodacao(String numero, BigDecimal precoDiaria) {
         this.numero = numero;
         this.precoDiaria = precoDiaria;
-        this.hospedagem = hospedagem;
+        this.hospedagens = new ArrayList<>();
     }
 
-    public Hospedagem getHospedagem() {
-        return hospedagem;
+    public List<Hospedagem> getHospedagens() {
+        return hospedagens;
     }
 
-    public void setHospedagem(Hospedagem hospedagem) {
-        this.hospedagem = hospedagem;
+    public void setHospedagem(List<Hospedagem> hospedagens) {
+        this.hospedagens = hospedagens;
     }
 
 

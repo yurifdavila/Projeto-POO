@@ -8,39 +8,28 @@ import java.time.LocalDateTime;
 public class Consumo {
     @Id
     private int id;
+
+
+    private int quantidade = 1;
     private BigDecimal preco;
     private int quantidade = 1;
     private Hospedagem hospedagem;
     private Produto produto;
     private LocalDateTime dataHora;
 
-    public Consumo(Hospedagem hospedagem, Produto produto, LocalDateTime dataHora) {
-        this(hospedagem, produto, 1, dataHora);
-    }
-
-    public Consumo(Hospedagem hospedagem, Produto produto, int quantidade, LocalDateTime dataHora) {
+    public Consumo(Hospedagem hospedagem, Produto produto, int quantidade) {
         this.hospedagem = hospedagem;
         this.produto = produto;
-        this.quantidade = quantidade > 0 ? quantidade : 1;
-        this.dataHora = dataHora != null ? dataHora : LocalDateTime.now();
-        if (produto != null) {
-            this.preco = produto.getPreco();
-        }
+        this.quantidade = quantidade;
+        this.preco = produto.getPreco();
+        this.dataHora = LocalDateTime.now();
+    }
+    public int getQuantidade() {
+        return quantidade;
     }
 
-    public BigDecimal getValorTotal() {
-        if (preco == null) {
-            return BigDecimal.ZERO;
-        }
-        return preco.multiply(BigDecimal.valueOf(quantidade));
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
     }
 
     public BigDecimal getPreco() {
