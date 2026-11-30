@@ -1,9 +1,9 @@
 package com.yurif.projeto.dao;
 
+import com.yurif.projeto.model.Consumo;
+
 import java.util.List;
 
-import com.yurif.projeto.model.Consumo;
-import com.yurif.projeto.model.Produto;
-
 public interface ConsumoDao extends DaoGenerico<Consumo> {
+    List<Consumo> recuperarPorHospedagemId(int hospedagemId);
 }

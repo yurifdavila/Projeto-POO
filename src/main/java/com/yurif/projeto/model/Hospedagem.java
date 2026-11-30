@@ -2,6 +2,7 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class Hospedagem {
@@ -10,16 +11,24 @@ public class Hospedagem {
     private Cliente cliente;
     private Acomodacao acomodacao;
     private Fatura fatura;
+    private BigDecimal precoDiaria;
     private LocalDateTime entradaPrevista;
     private LocalDateTime entradaReal;
     private LocalDateTime saidaPrevista;
     private LocalDateTime saidaReal;
 
-    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista,Fatura fatura, LocalDateTime saidaPrevista) {
+    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, LocalDateTime saidaPrevista) {
         this.cliente = cliente;
         this.acomodacao = acomodacao;
         this.entradaPrevista = entradaPrevista;
         this.saidaPrevista = saidaPrevista;
+        if (acomodacao != null) {
+            this.precoDiaria = acomodacao.getPrecoDiaria();
+        }
+    }
+
+    public Hospedagem(Cliente cliente, Acomodacao acomodacao, LocalDateTime entradaPrevista, Fatura fatura, LocalDateTime saidaPrevista) {
+        this(cliente, acomodacao, entradaPrevista, saidaPrevista);
         this.fatura = fatura;
     }
 
@@ -45,6 +54,22 @@ public class Hospedagem {
 
     public void setAcomodacao(Acomodacao acomodacao) {
         this.acomodacao = acomodacao;
+    }
+
+    public Fatura getFatura() {
+        return fatura;
+    }
+
+    public void setFatura(Fatura fatura) {
+        this.fatura = fatura;
+    }
+
+    public BigDecimal getPrecoDiaria() {
+        return precoDiaria;
+    }
+
+    public void setPrecoDiaria(BigDecimal precoDiaria) {
+        this.precoDiaria = precoDiaria;
     }
 
     public LocalDateTime getEntradaPrevista() {
