@@ -43,7 +43,6 @@ public class Consumo {
         this.produto = produto;
         this.quantidade = quantidade;
 
-        // Guarda o preço vigente no momento do consumo.
         this.preco = produto.getPreco();
 
         this.dataHora = LocalDateTime.now();
