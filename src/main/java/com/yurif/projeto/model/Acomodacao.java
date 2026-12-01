@@ -1,3 +1,4 @@
+
 package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
@@ -7,8 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Acomodacao {
+
     @Id
     private int id;
+
     private String numero;
     private BigDecimal precoDiaria;
     private List<Hospedagem> hospedagens = new ArrayList<>();
@@ -16,17 +19,7 @@ public class Acomodacao {
     public Acomodacao(String numero, BigDecimal precoDiaria) {
         this.numero = numero;
         this.precoDiaria = precoDiaria;
-        this.hospedagens = new ArrayList<>();
     }
-
-    public List<Hospedagem> getHospedagens() {
-        return hospedagens;
-    }
-
-    public void setHospedagem(List<Hospedagem> hospedagens) {
-        this.hospedagens = hospedagens;
-    }
-
 
     public int getId() {
         return id;
@@ -50,5 +43,13 @@ public class Acomodacao {
 
     public void setPrecoDiaria(BigDecimal precoDiaria) {
         this.precoDiaria = precoDiaria;
+    }
+
+    public List<Hospedagem> getHospedagens() {
+        return hospedagens;
+    }
+
+    public void setHospedagem(List<Hospedagem> hospedagens) {
+        this.hospedagens = hospedagens;
     }
 }

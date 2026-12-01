@@ -26,7 +26,7 @@ public class HospedagemDaoImpl extends DaoGenericoImpl<Hospedagem> implements Ho
     @Override
     public List<Hospedagem> recuperarAbertas() {
         return map.values().stream()
-                .filter(h -> h.getSaidaReal() == null && h.getFatura() == null)
+                .filter(h -> h.getSaidaReal() == null)
                 .toList();
     }
 }
