@@ -2,15 +2,13 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
-import java.math.BigDecimal;
-
 public class Produto {
     @Id
     private int id;
     private String nome;
-    private BigDecimal preco;
+    private Double preco;
 
-    public Produto(String nome, BigDecimal preco) {
+    public Produto(String nome, Double preco) {
         this.nome = nome;
         this.preco = preco;
     }
@@ -31,11 +29,11 @@ public class Produto {
         this.nome = nome;
     }
 
-    public BigDecimal getPreco() {
+    public Double getPreco() {
         return preco;
     }
 
-    public void setPreco(BigDecimal preco) {
+    public void setPreco(Double preco) {
         this.preco = preco;
     }
 }
