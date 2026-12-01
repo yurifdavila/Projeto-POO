@@ -17,6 +17,26 @@ public class DaoGenericoImpl<V> implements DaoGenerico<V> {
     private int contador = 0;
 
     @Override
+    public Map<Integer, V> getMap() {
+        return map;
+    }
+
+    @Override
+    public void setMap(Map<Integer, V> map) {
+        this.map = map;
+    }
+
+    @Override
+    public int getContador() {
+        return contador;
+    }
+
+    @Override
+    public void setContador(int contador) {
+        this.contador = contador;
+    }
+
+    @Override
     public V cadastrar(V obj) {
         for (Field campo : obj.getClass().getDeclaredFields()) {
             if (campo.isAnnotationPresent(Id.class)) {

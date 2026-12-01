@@ -3,10 +3,11 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public class Fatura {
+public class Fatura implements Serializable {
 
     @Id
     private int id;
@@ -45,7 +46,7 @@ public class Fatura {
         return id;
     }
 
-    public void setId(int id) {
+    private void setId(int id) {
         this.id = id;
     }
 

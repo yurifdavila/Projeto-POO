@@ -1,85 +1,41 @@
-# Sistema de Gerenciamento de Hospedagens
+# Sistema de Gestão de Hospedagens
 
-Projeto acadêmico desenvolvido em **Java 21** para a disciplina de **Programação Orientada a Objetos**, do curso de Ciência da Computação da Universidade Federal Fluminense (UFF).
+Aplicação de console para gerenciar operações básicas de um hotel: clientes, acomodações, reservas, consumos e fechamento de contas. Projeto acadêmico de Ciência da Computação na UFF, desenvolvido como prática inicial de Programação Orientada a Objetos com Java.
 
-## 1. Sobre o projeto
+## Funcionalidades
 
-O projeto consiste no desenvolvimento de um sistema simplificado para gerenciamento de hospedagens hoteleiras, contemplando clientes, acomodações, produtos, hospedagens e consumos.
+- Cadastrar, consultar por CPF e listar clientes; cadastrar e listar acomodações e produtos.
+- Reservar hospedagens vinculando cliente e acomodação, com verificação de conflito de datas.
+- Registrar check-in e check-out, mantendo os horários previstos e reais.
+- Registrar e consultar consumos por hospedagem, com quantidade e preço praticado.
+- Fechar a conta e gerar uma fatura com o valor da hospedagem e dos consumos.
+- Salvar e recuperar os dados localmente em `dados.dat`.
 
-A aplicação tem como objetivo praticar conceitos de orientação a objetos, organização em camadas, encapsulamento, relacionamentos entre entidades e persistência de dados em memória.
+Os preços da diária e dos produtos são copiados para a hospedagem e para o consumo no momento do registro, preservando o valor cobrado mesmo que o preço atual mude.
 
-## 2. Funcionalidades previstas
+## Organização
 
-- Cadastro e consulta de clientes.
-- Cadastro e consulta de acomodações e seus preços.
-- Cadastro e consulta de produtos.
-- Registro de hospedagens, com entradas e saídas previstas e reais.
-- Verificação de conflitos de reservas e disponibilidade de acomodações.
-- Registro de consumos vinculados a hospedagens.
-- Cálculo dos valores de hospedagens e consumos.
+- `model`: entidades do domínio, como `Cliente`, `Acomodacao`, `Hospedagem`, `Produto`, `Consumo` e `Fatura`.
+- `service`: regras de negócio e validações.
+- `dao` e `dao/Impl`: acesso e armazenamento das entidades.
+- `principal`: menus de console; `util`, `annotation` e `exception`: recursos de apoio.
 
-*As funcionalidades estão em desenvolvimento; nem todas estão implementadas.*
+## Tecnologias
 
-## 3. Modelo de domínio
+Java 25, Maven, Apache Reflections (descoberta das implementações de DAO) e CoreJava Console (entrada de dados no terminal).
 
-O sistema possui cinco entidades principais:
+## Como executar
 
-- **Cliente:** dados cadastrais do hóspede.
-- **Acomodacao:** identificação do quarto e preço da diária.
-- **Produto:** nome e preço unitário.
-- **Hospedagem:** associação entre cliente e acomodação, com datas previstas e reais.
-- **Consumo:** registro de produto consumido durante uma hospedagem.
-
-## 4. Organização do projeto
-
-O código está organizado no pacote `com.yurif.projeto`:
-
-- `model`: entidades do domínio.
-- `dao`: interfaces de acesso aos dados.
-- `dao.Impl`: implementações dos DAOs.
-- `service`: serviços e regras de negócio.
-- `util`: classes auxiliares.
-- `annotation`: anotações personalizadas.
-- `Principal.java`: ponto de entrada da aplicação.
-
-## 5. Tecnologias
-
-- Java 21
-- Maven
-- Apache Commons Lang
-- Reflections
-- IntelliJ IDEA
-
-## 6. Como executar
-
-**Pré-requisitos:** JDK 21 e Maven instalados.
-
-Clone o repositório:
+Requisitos: JDK 25 e Maven.
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-```
-
-Acesse a pasta do projeto:
-
-```bash
-cd <NOME_DA_PASTA>
-```
-
-Compile o projeto:
-
-```bash
+git clone https://github.com/yurifdavila/Projeto-POO.git
+cd Projeto-POO
 mvn clean compile
 ```
 
-A classe principal está localizada em `com.yurif.projeto.Principal` e pode ser executada pela IDE.
+Após importar o `pom.xml` na IDE, execute `com.yurif.projeto.Principal`. O arquivo `dados.dat` é lido ao iniciar e atualizado ao sair do sistema.
 
-## 7. Estado do desenvolvimento
+## Contexto
 
-O projeto encontra-se em desenvolvimento. As entidades do domínio já foram iniciadas, assim como a estrutura de acesso a dados. As implementações específicas dos DAOs, os serviços e as regras de negócio ainda precisam ser desenvolvidos.
-
-## 8. Contexto acadêmico
-
-Trabalho desenvolvido para a disciplina de **Programação Orientada a Objetos**, na graduação em Ciência da Computação da **Universidade Federal Fluminense (UFF)**.
-
-O desenvolvimento busca aplicar, na prática, os conceitos estudados ao longo da disciplina.
+Projeto desenvolvido para exercitar modelagem de classes, encapsulamento, relacionamentos entre entidades, organização em camadas e regras de negócio. É um projeto acadêmico em evolução, não um sistema de produção; esta versão não possui testes automatizados.

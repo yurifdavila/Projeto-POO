@@ -2,9 +2,11 @@
 package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
+
+import java.io.Serializable;
 import java.math.BigDecimal;
 
-public class Produto {
+public class Produto implements Serializable {
 
     @Id
     private int id;
@@ -21,7 +23,7 @@ public class Produto {
         return id;
     }
 
-    public void setId(int id) {
+    private void setId(int id) {
         this.id = id;
     }
 

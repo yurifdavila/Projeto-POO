@@ -3,11 +3,12 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Acomodacao {
+public class Acomodacao implements Serializable {
 
     @Id
     private int id;
@@ -25,7 +26,7 @@ public class Acomodacao {
         return id;
     }
 
-    public void setId(int id) {
+    private void setId(int id) {
         this.id = id;
     }
 

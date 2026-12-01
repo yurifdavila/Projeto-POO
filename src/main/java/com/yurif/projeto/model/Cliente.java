@@ -2,10 +2,11 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Cliente {
+public class Cliente implements Serializable {
     @Id
     private int id;
     private String cpf;
@@ -44,7 +45,7 @@ public class Cliente {
         return id;
     }
 
-    public void setId(int id) {
+    private void setId(int id) {
         this.id = id;
     }
 

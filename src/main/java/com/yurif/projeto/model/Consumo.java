@@ -3,10 +3,11 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public class Consumo {
+public class Consumo implements Serializable {
 
     @Id
     private int id;
@@ -52,7 +53,7 @@ public class Consumo {
         return id;
     }
 
-    public void setId(int id) {
+    private void setId(int id) {
         this.id = id;
     }
 

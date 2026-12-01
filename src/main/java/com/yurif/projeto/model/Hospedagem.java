@@ -2,12 +2,13 @@ package com.yurif.projeto.model;
 
 import com.yurif.projeto.annotation.Id;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Hospedagem {
+public class Hospedagem implements Serializable {
     @Id
     private int id;
     private Cliente cliente;
@@ -50,7 +51,7 @@ public class Hospedagem {
         return id;
     }
 
-    public void setId(int id) {
+    private void setId(int id) {
         this.id = id;
     }
 
