@@ -4,6 +4,7 @@ package com.yurif.projeto.principal;
 import com.yurif.projeto.Principal;
 import com.yurif.projeto.model.Hospedagem;
 import com.yurif.projeto.service.HospedagemService;
+import com.yurif.projeto.util.Util;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -31,25 +32,13 @@ public class PrincipalHospedagem {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        reservar();
-                        break;
-                    case 2:
-                        registrarEntrada();
-                        break;
-                    case 3:
-                        registrarSaida();
-                        break;
-                    case 4:
-                        listarTodas();
-                        break;
-                    case 5:
-                        listarAbertas();
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> reservar();
+                    case 2 -> registrarEntrada();
+                    case 3 -> registrarSaida();
+                    case 4 -> listarTodas();
+                    case 5 -> listarAbertas();
+                    case 0 -> { }
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
@@ -197,7 +186,8 @@ public class PrincipalHospedagem {
         }
 
         System.out.println(
-                "Diária contratada: R$ " + hospedagem.getPrecoDiaria()
+                "Diária contratada: "
+                        + Util.formatarMoeda(hospedagem.getPrecoDiaria())
         );
 
         System.out.println(

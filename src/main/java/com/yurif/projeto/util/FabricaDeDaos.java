@@ -9,49 +9,35 @@ import java.util.Map;
 import java.util.Set;
 
 public class FabricaDeDaos {
-    private final static Map<Class<?>, Object> map = new HashMap<>();
+    private static final Map<Class<?>, Object> daos = new HashMap<>();
 
-    public static <T> T getDao(Class<T> tipo) throws RuntimeException {
-        // Criação do objeto reflections que indica o package onde
-        // será procurada a classe que implementa a interface passada
-        // para getDao().
-
-        Object obj = map.get(tipo);
+    public static <T> T getDao(Class<T> tipo) {
+        Object obj = daos.get(tipo);
         if (obj == null) {
-            // Reflections reflections = new Reflections(
-            //   "com.carlosribeiro.projeto.dao.impl");
-
             Reflections reflections = new Reflections(
                 new ConfigurationBuilder()
-                    // CRUCIAL: Substitua abaixo pelo pacote exato da sua matéria/aula
                     .forPackage("com.yurif.projeto.dao.Impl")
-                    // Informa à biblioteca para buscar apenas subtipos e anotações na memória
-                    .setScanners(Scanners.SubTypes, Scanners.TypesAnnotated)
+                    .setScanners(Scanners.SubTypes)
             );
 
-            // Irá retornar um Set contendo o objeto Class referente a
-            // EmpregadoDaoImpl.
-            Set<Class<? extends T>> conjunto = reflections.getSubTypesOf(tipo);
+            Set<Class<? extends T>> implementacoes =
+                    reflections.getSubTypesOf(tipo);
 
-            // Verfica se existe apenas uma classe que implementa a interface tipo.
-            if (conjunto.size() != 1)
+            if (implementacoes.size() != 1) {
                 throw new RuntimeException(
-                    "Deve haver uma e apenas uma classe que implementa a interface " +
-                        tipo.getName());
-            // Recupera o objeto class da classe que implementa a interface tipo.
-            Class<? extends T> classe = conjunto.iterator().next();
+                    "Deve haver uma e apenas uma classe que implementa a interface "
+                            + tipo.getName());
+            }
 
-            // Instanciar um objeto do tipo classe.
+            Class<? extends T> classe = implementacoes.iterator().next();
             try {
                 obj = classe.getConstructor().newInstance();
-                map.put(tipo, obj);
-            } catch (InstantiationException |     // se tentar dar um new em uma interface
-                     IllegalAccessException |     // se o construtor de EmpregadoDaoImpl for private
-                     InvocationTargetException |  // se durante a execução do construtor ocorrer um erro
-                     NoSuchMethodException e) {   // se o construtor padrão não existir
+                daos.put(tipo, obj);
+            } catch (InstantiationException | IllegalAccessException |
+                     InvocationTargetException | NoSuchMethodException e) {
                 throw new RuntimeException(e);
             }
         }
-        return tipo.cast(obj);  // (T) obj;
+        return tipo.cast(obj);
     }
 }

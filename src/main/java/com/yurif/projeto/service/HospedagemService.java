@@ -2,6 +2,8 @@
 package com.yurif.projeto.service;
 
 import com.yurif.projeto.dao.HospedagemDao;
+import com.yurif.projeto.exception.AcomodacaoIndisponivelException;
+import com.yurif.projeto.exception.EntidadeNaoEncontradaException;
 import com.yurif.projeto.model.Acomodacao;
 import com.yurif.projeto.model.Cliente;
 import com.yurif.projeto.model.Hospedagem;
@@ -47,12 +49,12 @@ public class HospedagemService {
         }
 
         Cliente cliente = clienteService.recuperar(cpf)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new EntidadeNaoEncontradaException(
                         "Cliente não encontrado."));
 
         Acomodacao acomodacao = acomodacaoService
                 .recuperarPorNumero(numeroAcomodacao)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new EntidadeNaoEncontradaException(
                         "Acomodação não encontrada."));
 
         if (acomodacao.getPrecoDiaria() == null
@@ -63,7 +65,7 @@ public class HospedagemService {
 
         if (!consultarDisponibilidade(
                 acomodacao, entradaPrevista, saidaPrevista)) {
-            throw new IllegalStateException(
+            throw new AcomodacaoIndisponivelException(
                     "A acomodação já possui hospedagem nesse período.");
         }
 
@@ -105,10 +107,9 @@ public class HospedagemService {
 
         return hospedagens.stream().noneMatch(h -> {
 
-            LocalDateTime fimExistente =
-                    h.getSaidaReal() != null
-                            ? h.getSaidaReal()
-                            : LocalDateTime.MAX;
+            LocalDateTime fimExistente = h.getSaidaReal() != null
+                    ? h.getSaidaReal()
+                    : h.getSaidaPrevista();
 
             return entrada.isBefore(fimExistente)
                     && h.getEntradaPrevista().isBefore(saida);
@@ -120,11 +121,9 @@ public class HospedagemService {
     }
 
     public List<Hospedagem> recuperarPorCliente(String cpf) {
-        if (cpf == null || cpf.isBlank()) {
-            throw new IllegalArgumentException("CPF obrigatório.");
-        }
-
-        return hospedagemDao.recuperarPorClienteCpf(cpf.trim());
+        return clienteService.recuperar(cpf)
+                .map(cliente -> hospedagemDao.recuperarPorClienteCpf(cliente.getCpf()))
+                .orElse(List.of());
     }
 
     public List<Hospedagem> recuperarPorAcomodacao(int acomodacaoId) {
@@ -136,10 +135,6 @@ public class HospedagemService {
     }
 
     public List<Hospedagem> recuperarAbertasPorCliente(String cpf) {
-        if (cpf == null || cpf.isBlank()) {
-            throw new IllegalArgumentException("CPF obrigatório.");
-        }
-
         return recuperarPorCliente(cpf).stream()
                 .filter(h -> h.getSaidaReal() == null)
                 .toList();
@@ -152,7 +147,7 @@ public class HospedagemService {
     public Hospedagem registrarEntrada(int hospedagemId) {
 
         Hospedagem hospedagem = hospedagemDao.recuperar(hospedagemId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new EntidadeNaoEncontradaException(
                         "Hospedagem não encontrada."));
 
         if (hospedagem.getEntradaReal() != null) {
@@ -173,7 +168,7 @@ public class HospedagemService {
     public Hospedagem registrarSaida(int hospedagemId) {
 
         Hospedagem hospedagem = hospedagemDao.recuperar(hospedagemId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new EntidadeNaoEncontradaException(
                         "Hospedagem não encontrada."));
 
         if (hospedagem.getEntradaReal() == null) {

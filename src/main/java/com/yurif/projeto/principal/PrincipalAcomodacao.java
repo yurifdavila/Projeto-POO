@@ -4,6 +4,7 @@ package com.yurif.projeto.principal;
 import com.yurif.projeto.Principal;
 import com.yurif.projeto.model.Acomodacao;
 import com.yurif.projeto.service.AcomodacaoService;
+import com.yurif.projeto.util.Util;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -28,16 +29,10 @@ public class PrincipalAcomodacao {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        cadastrar();
-                        break;
-                    case 2:
-                        listar();
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> cadastrar();
+                    case 2 -> listar();
+                    case 0 -> { }
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
@@ -78,10 +73,8 @@ public class PrincipalAcomodacao {
         for (Acomodacao acomodacao : acomodacoes) {
             System.out.println("ID: " + acomodacao.getId());
             System.out.println("Número: " + acomodacao.getNumero());
-            System.out.println(
-                    "Preço da diária: R$ "
-                            + acomodacao.getPrecoDiaria()
-            );
+            System.out.println("Preço da diária: "
+                    + Util.formatarMoeda(acomodacao.getPrecoDiaria()));
             System.out.println("-----------------------------");
         }
     }

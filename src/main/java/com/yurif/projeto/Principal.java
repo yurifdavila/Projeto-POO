@@ -6,12 +6,11 @@ import com.yurif.projeto.principal.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 import corejava.Console;
 
 public class Principal {
-
-
 
     private static final DateTimeFormatter FORMATO_DATA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -35,29 +34,14 @@ public class Principal {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        PrincipalCliente.executar();
-                        break;
-                    case 2:
-                        PrincipalProduto.executar();
-                        break;
-                    case 3:
-                        PrincipalAcomodacao.executar();
-                        break;
-                    case 4:
-                        PrincipalHospedagem.executar();
-                        break;
-                    case 5:
-                        PrincipalConsumo.executar();
-                        break;
-                    case 6:
-                        PrincipalFatura.executar();
-                        break;
-                    case 0:
-                        System.out.println("Sistema encerrado.");
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> PrincipalCliente.executar();
+                    case 2 -> PrincipalProduto.executar();
+                    case 3 -> PrincipalAcomodacao.executar();
+                    case 4 -> PrincipalHospedagem.executar();
+                    case 5 -> PrincipalConsumo.executar();
+                    case 6 -> PrincipalFatura.executar();
+                    case 0 -> System.out.println("Sistema encerrado.");
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
@@ -73,9 +57,7 @@ public class Principal {
     public static int lerInteiro(String mensagem) {
         while (true) {
             try {
-                return Integer.parseInt(
-                        Console.readLine(mensagem).trim()
-                );
+                return Integer.parseInt(Console.readLine(mensagem).trim());
             } catch (NumberFormatException e) {
                 System.out.println("Digite um número inteiro válido.");
             }
@@ -100,19 +82,13 @@ public class Principal {
     public static LocalDateTime lerDataHora(String mensagem) {
         while (true) {
             try {
-                String valor = Console.readLine(mensagem).trim();
-
-                return LocalDateTime.parse(valor, FORMATO_DATA);
-
-            } catch (Exception e) {
+                return LocalDateTime.parse(
+                        Console.readLine(mensagem).trim(), FORMATO_DATA);
+            } catch (DateTimeParseException e) {
                 System.out.println(
                         "Data inválida. Utilize o formato dd/MM/yyyy HH:mm."
                 );
             }
         }
-    }
-
-    public static void aguardarEnter() {
-        Console.readLine("Pressione ENTER para continuar.");
     }
 }

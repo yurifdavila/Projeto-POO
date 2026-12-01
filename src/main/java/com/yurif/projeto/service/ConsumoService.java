@@ -37,16 +37,7 @@ public class ConsumoService {
                 .orElseThrow(() -> new EntidadeNaoEncontradaException(
                         "Hospedagem não encontrada."));
 
-        if (hospedagem.getSaidaReal() != null
-                || hospedagem.getFatura() != null) {
-            throw new IllegalStateException(
-                    "Não é possível registrar consumo em uma hospedagem encerrada.");
-        }
-
-        if (hospedagem.getEntradaReal() == null) {
-            throw new IllegalStateException(
-                    "Não é possível registrar consumo antes do check-in.");
-        }
+        validarHospedagemAberta(hospedagem);
 
         Produto produto = produtoService.recuperar(produtoId)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException(
@@ -84,16 +75,7 @@ public class ConsumoService {
 
         Hospedagem hospedagem = consumo.getHospedagem();
 
-        if (hospedagem.getSaidaReal() != null
-                || hospedagem.getFatura() != null) {
-            throw new IllegalStateException(
-                    "Não é possível registrar consumo em uma hospedagem encerrada.");
-        }
-
-        if (hospedagem.getEntradaReal() == null) {
-            throw new IllegalStateException(
-                    "Não é possível registrar consumo antes do check-in.");
-        }
+        validarHospedagemAberta(hospedagem);
 
         Consumo cadastrado = consumoDao.cadastrar(consumo);
         hospedagem.getConsumos().add(cadastrado);
@@ -118,11 +100,8 @@ public class ConsumoService {
         }
 
         for (Consumo item : itensConsumidos) {
-            BigDecimal subtotal = item.getPreco().multiply(
-                    BigDecimal.valueOf(item.getQuantidade())
-            );
-
-            total = total.add(subtotal);
+            total = total.add(item.getPreco().multiply(
+                    BigDecimal.valueOf(item.getQuantidade())));
         }
 
         return total;
@@ -152,5 +131,17 @@ public class ConsumoService {
 
     public boolean vazio() {
         return consumoDao.vazio();
+    }
+
+    private void validarHospedagemAberta(Hospedagem hospedagem) {
+        if (hospedagem.getSaidaReal() != null || hospedagem.getFatura() != null) {
+            throw new IllegalStateException(
+                    "Não é possível registrar consumo em uma hospedagem encerrada.");
+        }
+
+        if (hospedagem.getEntradaReal() == null) {
+            throw new IllegalStateException(
+                    "Não é possível registrar consumo antes do check-in.");
+        }
     }
 }

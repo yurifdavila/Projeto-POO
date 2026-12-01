@@ -7,6 +7,7 @@ import com.yurif.projeto.model.Hospedagem;
 import com.yurif.projeto.service.ClienteService;
 import com.yurif.projeto.service.FaturaService;
 import com.yurif.projeto.service.HospedagemService;
+import com.yurif.projeto.util.Util;
 
 import java.util.List;
 
@@ -35,13 +36,9 @@ public class PrincipalFatura {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        fecharConta();
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> fecharConta();
+                    case 0 -> { }
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
@@ -122,7 +119,7 @@ public class PrincipalFatura {
         );
 
         System.out.println(
-                "Valor pago: R$ " + fatura.getValorPago()
+                "Valor pago: " + Util.formatarMoeda(fatura.getValorPago())
         );
 
         System.out.println(

@@ -8,6 +8,7 @@ import com.yurif.projeto.model.Produto;
 import com.yurif.projeto.service.ConsumoService;
 import com.yurif.projeto.service.HospedagemService;
 import com.yurif.projeto.service.ProdutoService;
+import com.yurif.projeto.util.Util;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -39,19 +40,11 @@ public class PrincipalConsumo {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        registrar();
-                        break;
-                    case 2:
-                        consultarPorHospedagem();
-                        break;
-                    case 3:
-                        listarTodos();
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> registrar();
+                    case 2 -> consultarPorHospedagem();
+                    case 3 -> listarTodos();
+                    case 0 -> { }
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
@@ -108,7 +101,7 @@ public class PrincipalConsumo {
             System.out.println(
                     "ID: " + produto.getId()
                             + " | " + produto.getNome()
-                            + " | R$ " + produto.getPreco()
+                            + " | " + Util.formatarMoeda(produto.getPreco())
             );
         }
 
@@ -155,7 +148,7 @@ public class PrincipalConsumo {
             System.out.println("-----------------------------");
         }
 
-        System.out.println("Total dos consumos: R$ " + total);
+        System.out.println("Total dos consumos: " + Util.formatarMoeda(total));
     }
 
     private static void listarTodos() {
@@ -211,13 +204,14 @@ public class PrincipalConsumo {
 
         System.out.println("Quantidade: " + consumo.getQuantidade());
 
-        System.out.println("Preço unitário na época: R$ " + consumo.getPreco());
+        System.out.println("Preço unitário na época: "
+                + Util.formatarMoeda(consumo.getPreco()));
 
         BigDecimal subtotal = consumo.getPreco().multiply(
                 BigDecimal.valueOf(consumo.getQuantidade())
         );
 
-        System.out.println("Subtotal: R$ " + subtotal);
+        System.out.println("Subtotal: " + Util.formatarMoeda(subtotal));
 
         System.out.println("Data e hora: " + consumo.getDataHora());
     }

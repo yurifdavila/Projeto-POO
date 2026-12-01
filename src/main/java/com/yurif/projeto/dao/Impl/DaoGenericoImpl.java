@@ -17,36 +17,12 @@ public class DaoGenericoImpl<V> implements DaoGenerico<V> {
     private int contador = 0;
 
     @Override
-    public Map<Integer, V> getMap() {
-        return map;
-    }
-
-    @Override
-    public void setMap(Map<Integer, V> map) {
-        this.map = map;
-    }
-
-    @Override
-    public int getContador() {
-        return contador;
-    }
-
-    @Override
-    public void setContador(int contador) {
-        this.contador = contador;
-    }
-
-    @Override
     public V cadastrar(V obj) {
-        Field[] fields = obj.getClass().getDeclaredFields();
-        for (Field campo : fields) {
+        for (Field campo : obj.getClass().getDeclaredFields()) {
             if (campo.isAnnotationPresent(Id.class)) {
-//              String metodoGet = "get" + campo.getName().substring(0,1).toUpperCase() +
-//                     campo.getName().substring(1);
                 String metodoSet = "set" + campo.getName().substring(0,1).toUpperCase() +
                     campo.getName().substring(1);
                 try {
-//                  Method methodGet = obj.getClass().getMethod(metodoGet);
                     Method methodSet = obj.getClass().getDeclaredMethod(metodoSet, int.class);
                     methodSet.setAccessible(true);
                     methodSet.invoke(obj, ++contador);
@@ -68,9 +44,6 @@ public class DaoGenericoImpl<V> implements DaoGenerico<V> {
         return Optional.ofNullable(map.remove(numero));
     }
 
-    // Assim, se o produto existir, o método retorna Optional.of(valor); 
-    // caso contrário, retorna Optional.empty(). 
-    // ofNullable é importante porque Optional.of(null) lança uma exceção.
     @Override
     public Optional<V> recuperar(Integer numero) {
         return Optional.ofNullable(map.get(numero));

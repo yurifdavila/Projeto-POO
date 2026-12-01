@@ -1,5 +1,6 @@
 package com.yurif.projeto.util;
 
+import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -18,7 +19,7 @@ public class Util {
     public static String formatarNumero(double valor) {
         return formatador.format(valor);
     }
-    public static String formatarMoeda(double valor) {
+    public static String formatarMoeda(BigDecimal valor) {
         return formatadorMoeda.format(valor);
     }
 }

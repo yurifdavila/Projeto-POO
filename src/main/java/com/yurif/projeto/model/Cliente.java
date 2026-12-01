@@ -13,15 +13,14 @@ public class Cliente {
     private String endereco;
     private String telefone;
     private String email;
-    private List<Hospedagem> hospedagens;
+    private List<Hospedagem> hospedagens = new ArrayList<>();
 
-    public Cliente(String cpf,String nome, String endereco, String telefone, String email) {
+    public Cliente(String cpf, String nome, String endereco, String telefone, String email) {
         this.cpf = cpf;
         this.nome = nome;
         this.endereco = endereco;
         this.telefone = telefone;
         this.email = email;
-        this.hospedagens = new ArrayList<>();
     }
 
     public List<Hospedagem> getHospedagens() {

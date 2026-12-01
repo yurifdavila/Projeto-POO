@@ -29,19 +29,11 @@ public class PrincipalCliente {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        cadastrar();
-                        break;
-                    case 2:
-                        consultar();
-                        break;
-                    case 3:
-                        listar();
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> cadastrar();
+                    case 2 -> consultar();
+                    case 3 -> listar();
+                    case 0 -> { }
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());

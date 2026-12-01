@@ -104,12 +104,10 @@ public class FaturaService {
                     "O preço histórico da diária é inválido.");
         }
 
-        long diarias = ChronoUnit.DAYS.between(
+        long diarias = Math.max(1, ChronoUnit.DAYS.between(
                 hospedagem.getEntradaPrevista().toLocalDate(),
                 hospedagem.getSaidaPrevista().toLocalDate()
-        );
-
-        diarias = Math.max(1, diarias);
+        ));
 
         return hospedagem.getPrecoDiaria().multiply(
                 BigDecimal.valueOf(diarias)
@@ -130,14 +128,8 @@ public class FaturaService {
     }
 
     public BigDecimal calcularValorTotal(Hospedagem hospedagem) {
-
-        BigDecimal valorHospedagem =
-                calcularValorHospedagem(hospedagem);
-
-        BigDecimal valorConsumos =
-                calcularValorConsumos(hospedagem);
-
-        return valorHospedagem.add(valorConsumos);
+        return calcularValorHospedagem(hospedagem)
+                .add(calcularValorConsumos(hospedagem));
     }
 
     public Optional<Fatura> recuperar(int id) {

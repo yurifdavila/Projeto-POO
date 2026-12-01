@@ -4,6 +4,7 @@ package com.yurif.projeto.principal;
 import com.yurif.projeto.Principal;
 import com.yurif.projeto.model.Produto;
 import com.yurif.projeto.service.ProdutoService;
+import com.yurif.projeto.util.Util;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -28,16 +29,10 @@ public class PrincipalProduto {
 
             try {
                 switch (opcao) {
-                    case 1:
-                        cadastrar();
-                        break;
-                    case 2:
-                        listar();
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        System.out.println("Opção inválida.");
+                    case 1 -> cadastrar();
+                    case 2 -> listar();
+                    case 0 -> { }
+                    default -> System.out.println("Opção inválida.");
                 }
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
@@ -77,7 +72,7 @@ public class PrincipalProduto {
         for (Produto produto : produtos) {
             System.out.println("ID: " + produto.getId());
             System.out.println("Nome: " + produto.getNome());
-            System.out.println("Preço: R$ " + produto.getPreco());
+            System.out.println("Preço: " + Util.formatarMoeda(produto.getPreco()));
             System.out.println("-----------------------------");
         }
     }

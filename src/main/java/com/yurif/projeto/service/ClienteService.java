@@ -2,6 +2,7 @@
 package com.yurif.projeto.service;
 
 import com.yurif.projeto.dao.ClienteDao;
+import com.yurif.projeto.exception.CpfJaCadastradoException;
 import com.yurif.projeto.exception.EntidadeComHospedagensException;
 import com.yurif.projeto.exception.EntidadeNaoEncontradaException;
 import com.yurif.projeto.model.Cliente;
@@ -16,11 +17,12 @@ public class ClienteService {
             FabricaDeDaos.getDao(ClienteDao.class);
 
     public Optional<Cliente> recuperar(String cpf) {
-        if (cpf == null || cpf.isBlank()) {
+        String cpfNormalizado = normalizarCpf(cpf);
+        if (cpfNormalizado.isBlank()) {
             throw new IllegalArgumentException("CPF obrigatório.");
         }
 
-        return clienteDao.recuperarPorCpf(cpf.trim());
+        return clienteDao.recuperarPorCpf(cpfNormalizado);
     }
 
     public Cliente cadastrar(Cliente cliente) {
@@ -37,10 +39,14 @@ public class ClienteService {
             throw new IllegalArgumentException("Nome obrigatório.");
         }
 
-        cliente.setCpf(cliente.getCpf().trim());
+        cliente.setCpf(normalizarCpf(cliente.getCpf()));
 
-        if (clienteDao.recuperarPorCpf(cliente.getCpf()).isPresent()) {
-            throw new IllegalArgumentException(
+        if (cliente.getCpf().isBlank()) {
+            throw new IllegalArgumentException("CPF obrigatório.");
+        }
+
+        if (recuperar(cliente.getCpf()).isPresent()) {
+            throw new CpfJaCadastradoException(
                     "Já existe um cliente cadastrado com o CPF: "
                             + cliente.getCpf()
             );
@@ -50,12 +56,7 @@ public class ClienteService {
     }
 
     public Cliente remover(String cpf) {
-
-        if (cpf == null || cpf.isBlank()) {
-            throw new IllegalArgumentException("CPF obrigatório.");
-        }
-
-        Cliente cliente = clienteDao.recuperarPorCpf(cpf.trim())
+        Cliente cliente = recuperar(cpf)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException(
                         "Cliente com CPF = " + cpf + " não encontrado."
                 ));
@@ -79,5 +80,9 @@ public class ClienteService {
 
     public boolean vazio() {
         return clienteDao.vazio();
+    }
+
+    private String normalizarCpf(String cpf) {
+        return cpf == null ? "" : cpf.replaceAll("\\D", "");
     }
 }

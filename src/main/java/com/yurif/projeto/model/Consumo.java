@@ -11,7 +11,7 @@ public class Consumo {
     @Id
     private int id;
 
-    private int quantidade = 1;
+    private int quantidade;
     private BigDecimal preco;
     private Hospedagem hospedagem;
     private Produto produto;
