@@ -1,4 +1,3 @@
-
 package com.yurif.projeto.principal;
 
 import com.yurif.projeto.Principal;
@@ -46,7 +45,7 @@ public class PrincipalCliente {
 
         System.out.println("\n--- Cadastro de cliente ---");
 
-        String cpf = Principal.lerTexto("CPF: ");
+        String cpf = lerCpf("CPF: ");
         Optional<Cliente> clienteExistente = clienteService.recuperar(cpf);
 
         if (clienteExistente.isPresent()) {
@@ -59,7 +58,7 @@ public class PrincipalCliente {
         }
         String nome = Principal.lerTexto("Nome: ");
         String endereco = Principal.lerTexto("Endereço: ");
-        String telefone = Principal.lerTexto("Telefone: ");
+        String telefone = lerTelefone("Telefone: ");
         String email = Principal.lerTexto("E-mail: ");
 
         Cliente cliente = new Cliente(
@@ -78,11 +77,31 @@ public class PrincipalCliente {
         );
     }
 
+    private static String lerCpf(String mensagem) {
+        while (true) {
+            String cpf = Principal.lerTexto(mensagem);
+            if (cpf.matches("\\d{11}")) {
+                return cpf;
+            }
+            System.out.println("CPF invalido. Digite apenas numeros (11 digitos).");
+        }
+    }
+
+    private static String lerTelefone(String mensagem) {
+        while (true) {
+            String telefone = Principal.lerTexto(mensagem);
+            if (telefone.matches("\\d{10,11}")) {
+                return telefone;
+            }
+            System.out.println("Telefone invalido. Digite apenas numeros (10 ou 11 digitos).");
+        }
+    }
+
     private static void consultar() {
 
         System.out.println("\n--- Consulta de cliente ---");
 
-        String cpf = Principal.lerTexto("Informe o CPF: ");
+        String cpf = lerCpf("Informe o CPF (11 numeros): ");
 
         Optional<Cliente> resultado = clienteService.recuperar(cpf);
 

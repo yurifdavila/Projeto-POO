@@ -1,4 +1,3 @@
-
 package com.yurif.projeto.service;
 
 import com.yurif.projeto.dao.ClienteDao;
@@ -17,42 +16,51 @@ public class ClienteService {
             FabricaDeDaos.getDao(ClienteDao.class);
 
     public Optional<Cliente> recuperar(String cpf) {
-        String cpfNormalizado = normalizarCpf(cpf);
-        if (cpfNormalizado.isBlank()) {
-            throw new IllegalArgumentException("CPF obrigatório.");
-        }
-
-        return clienteDao.recuperarPorCpf(cpfNormalizado);
+        validarCpf(cpf);
+        return clienteDao.recuperarPorCpf(cpf.trim());
     }
 
     public Cliente cadastrar(Cliente cliente) {
 
         if (cliente == null) {
-            throw new IllegalArgumentException("Cliente não pode ser nulo.");
+            throw new IllegalArgumentException("Cliente nao pode ser nulo.");
         }
 
-        if (cliente.getCpf() == null || cliente.getCpf().isBlank()) {
-            throw new IllegalArgumentException("CPF obrigatório.");
-        }
+        validarCpf(cliente.getCpf());
 
         if (cliente.getNome() == null || cliente.getNome().isBlank()) {
-            throw new IllegalArgumentException("Nome obrigatório.");
+            throw new IllegalArgumentException("Nome obrigatorio.");
         }
 
-        cliente.setCpf(normalizarCpf(cliente.getCpf()));
+        validarTelefone(cliente.getTelefone());
 
-        if (cliente.getCpf().isBlank()) {
-            throw new IllegalArgumentException("CPF obrigatório.");
-        }
+        cliente.setCpf(cliente.getCpf().trim());
+        cliente.setTelefone(cliente.getTelefone().trim());
 
         if (recuperar(cliente.getCpf()).isPresent()) {
             throw new CpfJaCadastradoException(
-                    "Já existe um cliente cadastrado com o CPF: "
+                    "Ja existe um cliente cadastrado com o CPF: "
                             + cliente.getCpf()
             );
         }
 
         return clienteDao.cadastrar(cliente);
+    }
+
+    private void validarCpf(String cpf) {
+        if (cpf == null || !cpf.trim().matches("\\d{11}")) {
+            throw new IllegalArgumentException(
+                    "CPF invalido. Informe apenas numeros com exatamente 11 digitos."
+            );
+        }
+    }
+
+    private void validarTelefone(String telefone) {
+        if (telefone == null || !telefone.trim().matches("\\d{10,11}")) {
+            throw new IllegalArgumentException(
+                    "Telefone invalido. Informe apenas numeros com 10 ou 11 digitos."
+            );
+        }
     }
 
     public Cliente remover(String cpf) {
@@ -80,9 +88,5 @@ public class ClienteService {
 
     public boolean vazio() {
         return clienteDao.vazio();
-    }
-
-    private String normalizarCpf(String cpf) {
-        return cpf == null ? "" : cpf.replaceAll("\\D", "");
     }
 }
